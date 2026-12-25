@@ -18,6 +18,7 @@ fontsize: 9.5pt
 
 - **½ lb** russet potatoes
 - **½ cup** shredded sharp cheddar or farmer's cheese
+- **2–3 tbsp** chives, thinly sliced
 - **1 tbsp** butter
 - Salt and pepper
 
@@ -37,7 +38,7 @@ fontsize: 9.5pt
 
 # Dough
 
-1. Whisk the flour and salt together. Stir in the egg yolks, then most of the sour cream. Add the rest gradually, stopping once the dough is soft.
+1. Whisk the flour and salt. Stir in the egg yolks, then most of the sour cream. Add the rest gradually and stop once the dough is soft.
 2. Knead on a floured counter until smooth, about 5 minutes. Dust with more flour if it sticks.
 3. Wrap and chill for 30 to 60 minutes. Meanwhile, make the fillings and let them cool completely.
 
@@ -47,7 +48,8 @@ fontsize: 9.5pt
 
 1. Peel and cube the potatoes. Boil in salted water until tender, about 15 minutes.
 2. Drain well and let steam dry for a couple of minutes.
-3. Mash smooth with the butter and cheese, then season.
+3. Soften the chives in the butter over low heat, 1 to 2 minutes. Don't let them brown.
+4. Mash the potatoes with the chive butter and cheese. Season.
 
 ## Mushroom
 
@@ -59,11 +61,11 @@ fontsize: 9.5pt
 
 1. Rinse the sauerkraut, squeeze it very dry and chop it.
 2. Cook the onion in the butter until golden, about 8 minutes.
-3. Add the sauerkraut and cook until dry, about 10 minutes. Season with pepper.
+3. Add sauerkraut and pepper. Cook until dry, about 10 minutes.
 
 # Assemble and cook
 
-1. Roll the dough ⅛ inch thick, half at a time. Cut 3-inch circles.
-2. Put about 1 tablespoon of filling on each circle, fold it over and pinch the edge tightly shut.
+1. Roll half the dough at a time ⅛ inch thick. Cut 3-inch rounds.
+2. Put about 1 tablespoon of filling on each round, fold it over and pinch the edge tightly shut.
 3. Boil gently in salted water in batches. Once they float, cook 2 more minutes, then lift out and drain well.
 4. Fry in butter over medium heat until golden on both sides.

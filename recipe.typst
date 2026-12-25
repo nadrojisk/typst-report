@@ -53,7 +53,7 @@ $endif$
 }
 
 #let recipe-columns(side, main) = grid(
-  columns: (2.45in, 1fr), column-gutter: 0.4in,
+  columns: (2.45in, 1fr), column-gutter: 0.35in,
   side, main,
 )
 
@@ -79,7 +79,7 @@ $endif$
   set document(title: if title != none { title } else { "" })
   set page(
     paper: paper,
-    margin: (x: 0.9in, top: 0.7in, bottom: 0.8in),
+    margin: (x: 0.75in, top: 0.7in, bottom: 0.8in),
     footer: context {
       set text(size: 8.5pt, fill: report-muted)
       grid(
