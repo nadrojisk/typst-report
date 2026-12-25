@@ -79,7 +79,7 @@ $endif$
   set document(title: if title != none { title } else { "" })
   set page(
     paper: paper,
-    margin: (x: 0.9in, top: 0.85in, bottom: 0.9in),
+    margin: (x: 0.9in, top: 0.7in, bottom: 0.8in),
     footer: context {
       set text(size: 8.5pt, fill: report-muted)
       grid(

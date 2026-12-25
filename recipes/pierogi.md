@@ -40,10 +40,6 @@ fontsize: 9.5pt
 1. Whisk the flour and salt together. Stir in the egg yolks, then most of the sour cream. Add the rest gradually, stopping once the dough is soft.
 2. Knead on a floured counter until smooth, about 5 minutes. Dust with more flour if it sticks.
 3. Wrap and chill for 30 to 60 minutes. Meanwhile, make the fillings and let them cool completely.
-4. Roll half the dough at a time to ⅛ inch thick and cut 3-inch circles.
-5. Put about 1 tablespoon of filling on each circle, fold it over and pinch the edge tightly shut.
-6. Simmer in salted water in batches. Once they float, cook 2 more minutes, then lift out with a slotted spoon.
-7. Serve as they are, or fry in butter until golden.
 
 # Fillings
 
@@ -64,3 +60,10 @@ fontsize: 9.5pt
 1. Rinse the sauerkraut, squeeze it very dry and chop it.
 2. Cook the onion in the butter until golden, about 8 minutes.
 3. Add the sauerkraut and cook until dry, about 10 minutes. Season with pepper.
+
+# Assemble and cook
+
+1. Roll half the dough at a time to ⅛ inch thick and cut 3-inch circles.
+2. Put about 1 tablespoon of filling on each circle, fold it over and pinch the edge tightly shut.
+3. Simmer in salted water in batches. Once they float, cook 2 more minutes, then lift out with a slotted spoon.
+4. Serve as they are, or fry in butter until golden.
