@@ -33,28 +33,28 @@ Make one full batch per filling. Each makes about 4 dozen.
 # Mushroom
 
 - **1½ lb** mushrooms
-- **1½** small onions
+- **¼** small onion
 - **3 tbsp** butter
 - Salt and pepper
 
-1. Finely chop the mushrooms and onions. If one pan would be crowded, split them and the butter between two so they brown, not steam.
-2. Cook the onions in the butter until soft, about 5 minutes.
-3. Add the mushrooms to the onions. Cook until the liquid is gone and they brown, 15 to 20 minutes. Season.
+1. Finely chop the mushrooms. Mince the onion just as fine, about 2 tbsp. If one pan would be crowded, split everything between two so it browns, not steams.
+2. Cook the onion in the butter until soft, about 5 minutes.
+3. Add the mushrooms to the onion. Cook until the liquid is gone and they brown, 15 to 20 minutes. Season.
 
 # Sauerkraut
 
 - **4½ cups** sauerkraut
-- **1½** small onions
+- **½** small onion
 - **3 tbsp** butter
 - Pepper
 
 1. Rinse the sauerkraut, squeeze it very dry and chop it.
-2. Cook the onions in the butter until golden, about 8 minutes.
-3. Add sauerkraut and pepper to the onions. Cook until dry, about 15 minutes.
+2. Finely mince the onion. Cook it in the butter until golden, about 8 minutes.
+3. Add sauerkraut and pepper to the onion. Cook until dry, about 15 minutes.
 
 # Assemble and cook
 
-1. Roll half the dough at a time ⅛ inch thick. Cut 3-inch rounds.
+1. Roll half the dough at a time to ⅛ inch. Cut 3-inch rounds.
 2. Put about 1 tablespoon of filling on each round, fold it over and pinch the edge tightly shut.
 3. Boil gently in salted water in batches. Once they float, cook 2 more minutes, then lift out and drain well.
-4. Fry in butter over medium heat until golden on both sides.
+4. Fry in butter on medium heat until both sides are golden.
