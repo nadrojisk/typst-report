@@ -1,35 +1,66 @@
 ---
 title: "Pierogi"
 subtitle: "Sour cream dough, three fillings"
+source: "Dough ingredients from the original sheet. Method and filling amounts are standard suggestions."
+fontsize: 9.5pt
 ---
 
 # Ingredients
+
+## Dough
 
 - **4 cups** flour
 - **4** egg yolks
 - **1 pint** sour cream
 - **1½ tsp** salt
 
-# Fillings {.sidebar}
+## Potato and cheese filling
 
-- Potato and cheese
-- Mushroom
-- Sauerkraut
+- **½ lb** russet potatoes
+- **½ cup** shredded sharp cheddar or farmer's cheese
+- **1 tbsp** butter
+- Salt and pepper
+
+## Mushroom filling
+
+- **8 oz** mushrooms
+- **½** small onion
+- **1 tbsp** butter
+- Salt and pepper
+
+## Sauerkraut filling
+
+- **1½ cups** sauerkraut
+- **½** small onion
+- **1 tbsp** butter
+- Pepper
 
 # Method
 
-1. Whisk the flour and salt together. Stir in the egg yolks, then most of the sour cream. Add the rest a little at a time until a soft dough forms. You may not need it all.
+1. Whisk the flour and salt together. Stir in the egg yolks, then most of the sour cream. Add the rest gradually, stopping once the dough is soft.
 2. Knead on a floured counter until smooth, about 5 minutes. Dust with more flour if it sticks.
-3. Wrap and chill for 30 to 60 minutes.
-4. Get the fillings ready. Boil and mash the potatoes, then stir in the cheese. Chop the mushrooms finely and fry them in butter until dry. Squeeze the sauerkraut dry, chop it and fry it briefly. Season each one and let them cool.
-5. Roll half the dough at a time to ⅛ inch thick and cut 3-inch circles.
-6. Put a heaping teaspoon of filling on each circle, fold it over and pinch the edge tightly shut.
-7. Simmer in salted water in batches. Once they float, cook 2 more minutes, then lift out with a slotted spoon.
-8. Serve as they are, or fry in butter until golden.
+3. Wrap and chill for 30 to 60 minutes. Meanwhile, make the fillings and let them cool completely.
+4. Roll half the dough at a time to ⅛ inch thick and cut 3-inch circles.
+5. Put about 1 tablespoon of filling on each circle, fold it over and pinch the edge tightly shut.
+6. Simmer in salted water in batches. Once they float, cook 2 more minutes, then lift out with a slotted spoon.
+7. Serve as they are, or fry in butter until golden.
 
-# Notes
+# Fillings
 
-The method is a standard one. The original sheet lists only the dough ingredients.
+## Potato and cheese
 
-::: {.write-in lines=4}
-:::
+1. Peel and cube the potatoes. Boil in salted water until tender, about 15 minutes.
+2. Drain well and let steam dry for a couple of minutes.
+3. Mash smooth with the butter and cheese, then season.
+
+## Mushroom
+
+1. Finely chop the mushrooms and onion.
+2. Cook the onion in the butter until soft, about 5 minutes.
+3. Add the mushrooms and cook until their liquid is gone and they brown, about 10 minutes. Season.
+
+## Sauerkraut
+
+1. Rinse the sauerkraut, squeeze it very dry and chop it.
+2. Cook the onion in the butter until golden, about 8 minutes.
+3. Add the sauerkraut and cook until dry, about 10 minutes. Season with pepper.

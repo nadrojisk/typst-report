@@ -108,7 +108,7 @@ $endif$
     text(size: 15pt, weight: "bold", fill: report-nav, it.body),
   )
   show heading.where(level: 2): it => block(
-    above: 1.5em, below: 0.5em,
+    above: 1.5em, below: 0.75em,
     text(size: 10.5pt, weight: "bold", fill: report-green, it.body),
   )
 
