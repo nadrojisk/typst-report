@@ -1,13 +1,15 @@
 ---
 title: "Pierogi"
 subtitle: "Sour cream dough, three fillings"
-source: "Dough ingredients from the original sheet. Method and filling amounts are standard suggestions."
+source: "Dough ingredients from the original sheet. Method, yield and filling amounts are suggestions."
 fontsize: 9.5pt
 ---
 
 # Ingredients
 
 ## Dough
+
+Make one full batch for each filling. A batch makes about 4 dozen.
 
 - **4 cups** flour
 - **4** egg yolks
@@ -16,24 +18,24 @@ fontsize: 9.5pt
 
 ## Potato and cheese filling
 
-- **½ lb** russet potatoes
-- **½ cup** shredded sharp cheddar or farmer's cheese
-- **2–3 tbsp** chives, thinly sliced
-- **1 tbsp** butter
+- **1½ lb** russet potatoes
+- **1½ cups** shredded sharp cheddar or farmer's cheese
+- **½ cup** chives, thinly sliced
+- **3 tbsp** butter
 - Salt and pepper
 
 ## Mushroom filling
 
-- **8 oz** mushrooms
-- **½** small onion
-- **1 tbsp** butter
+- **1½ lb** mushrooms
+- **1½** small onions
+- **3 tbsp** butter
 - Salt and pepper
 
 ## Sauerkraut filling
 
-- **1½ cups** sauerkraut
-- **½** small onion
-- **1 tbsp** butter
+- **4½ cups** sauerkraut
+- **1½** small onions
+- **3 tbsp** butter
 - Pepper
 
 # Dough
@@ -53,15 +55,15 @@ fontsize: 9.5pt
 
 ## Mushroom
 
-1. Finely chop the mushrooms and onion.
-2. Cook the onion in the butter until soft, about 5 minutes.
-3. Add the mushrooms and cook until their liquid is gone and they brown, about 10 minutes. Season.
+1. Finely chop the mushrooms and onions.
+2. Cook the onions in the butter until soft, about 5 minutes.
+3. Add the mushrooms, using two pans so they brown. Cook until their liquid is gone, 15 to 20 minutes. Season.
 
 ## Sauerkraut
 
 1. Rinse the sauerkraut, squeeze it very dry and chop it.
-2. Cook the onion in the butter until golden, about 8 minutes.
-3. Add sauerkraut and pepper. Cook until dry, about 10 minutes.
+2. Cook the onions in the butter until golden, about 8 minutes.
+3. Add sauerkraut and pepper. Cook until dry, about 15 minutes.
 
 # Assemble and cook
 
