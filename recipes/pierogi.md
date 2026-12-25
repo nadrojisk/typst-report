@@ -63,7 +63,7 @@ fontsize: 9.5pt
 
 # Assemble and cook
 
-1. Roll half the dough at a time to ⅛ inch thick and cut 3-inch circles.
+1. Roll the dough ⅛ inch thick, half at a time. Cut 3-inch circles.
 2. Put about 1 tablespoon of filling on each circle, fold it over and pinch the edge tightly shut.
 3. Boil gently in salted water in batches. Once they float, cook 2 more minutes, then lift out and drain well.
-4. Fry in butter over medium heat, turning, until golden on both sides.
+4. Fry in butter over medium heat until golden on both sides.
