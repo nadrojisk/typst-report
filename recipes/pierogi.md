@@ -6,7 +6,7 @@ source: "Dough ingredients from the original sheet. Method, yield and filling am
 
 # Dough
 
-Make one full batch for each filling. A batch makes about 4 dozen.
+Make one full batch per filling. Each makes about 4 dozen.
 
 - **4 cups** flour
 - **4** egg yolks
@@ -37,9 +37,9 @@ Make one full batch for each filling. A batch makes about 4 dozen.
 - **3 tbsp** butter
 - Salt and pepper
 
-1. Finely chop the mushrooms and onions.
+1. Finely chop the mushrooms and onions. If one pan would be crowded, split them and the butter between two so they brown, not steam.
 2. Cook the onions in the butter until soft, about 5 minutes.
-3. Add the mushrooms, using two pans so they brown. Cook until their liquid is gone, 15 to 20 minutes. Season.
+3. Add the mushrooms to the onions. Cook until the liquid is gone and they brown, 15 to 20 minutes. Season.
 
 # Sauerkraut
 
@@ -50,7 +50,7 @@ Make one full batch for each filling. A batch makes about 4 dozen.
 
 1. Rinse the sauerkraut, squeeze it very dry and chop it.
 2. Cook the onions in the butter until golden, about 8 minutes.
-3. Add sauerkraut and pepper. Cook until dry, about 15 minutes.
+3. Add sauerkraut and pepper to the onions. Cook until dry, about 15 minutes.
 
 # Assemble and cook
 
