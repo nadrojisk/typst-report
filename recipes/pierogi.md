@@ -35,7 +35,7 @@ fontsize: 9.5pt
 - **1 tbsp** butter
 - Pepper
 
-# Method
+# Dough
 
 1. Whisk the flour and salt together. Stir in the egg yolks, then most of the sour cream. Add the rest gradually, stopping once the dough is soft.
 2. Knead on a floured counter until smooth, about 5 minutes. Dust with more flour if it sticks.
