@@ -126,10 +126,10 @@ All implemented by the Lua filters in `filters/` (loaded together through `filte
 
 ## Recipes
 
-`recipe.typst` is a second template for recipe cards: title, a strip of quick facts, ingredients on
-the left, method on the right. It shares the palette, fonts and snowflake with the report.
+`recipe.typst` is a second template for recipe cards: a title, a strip of quick facts, then one row
+per part of the recipe, with its ingredients on the left and its steps beside them. It shares the palette, fonts and snowflake with the report.
 
-![Kolachi recipe card](previews/recipe.png)
+![Pierogi recipe card](previews/recipe.png)
 
 ```bash
 make recipes                                  # builds recipes/*.pdf
@@ -145,21 +145,23 @@ facts:                                # optional, any labels you like
   - {label: "Oven", value: "350°F"}
 ---
 
-# Ingredients
-
-## Dough
+# Dough
 
 - **1 cup** flour
 - Salt
 
-# Method
-
 1. Mix the dough.
+
+# Bake
+
+1. Bake until golden.
 ```
 
-- `# Ingredients` goes in the left column, and so does any other section marked `{.sidebar}`.
-  Everything else flows on the right. `##` headings make groups inside a section.
-- Leading bold text in a left-column list item is the quantity and lines up in its own column.
+- Each `#` heading starts a row. Bullet lists before the first numbered list are its ingredients, and
+  any text above them stays with them. Everything after goes on the right.
+- Leading bold text in an ingredient is the quantity and lines up in its own column.
+- A row with no ingredients gets a green heading. Mark a heading `{.plain}` if its bullets are ordinary
+  bullets, not ingredients.
 - `::: {.write-in lines=6}` ... `:::` prints blank ruled lines to fill in by hand.
 - `mainfont`, `codefont`, `fontsize` and `papersize` work as in the report. The report's Markdown
   extras (callouts, cross-references, captioned listings) are not loaded.

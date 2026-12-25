@@ -1,13 +1,15 @@
--- recipe.lua — Turns plain recipe Markdown into the two-column recipe card
+-- recipe.lua — Turns plain recipe Markdown into the side-by-side recipe card
 --
 -- Used on its own with recipe.typst (not part of report.lua). The Markdown
 -- stays readable anywhere; this filter only rearranges it:
 --
---   # Ingredients          goes in the left column, as does any other level-1
---                          section marked {.sidebar}
---   - **4 cups** flour     leading bold text in a sidebar list item is the
---                          quantity, and gets its own column
---   # Anything else        flows in the right column, in source order
+--   # Dough                each level-1 heading starts a part of the recipe:
+--                          ingredients on the left, steps on the right
+--   - **4 cups** flour     the part's bullet lists before its first numbered
+--                          list are its ingredients, and leading bold text is
+--                          the quantity; text above them stays with them
+--   1. Whisk ...           everything after the ingredients goes on the right
+--   # Notes {.plain}       a part whose bullets are ordinary bullets
 --   ::: {.write-in lines=6}   blank ruled lines, to fill in by hand
 
 local function typst(s) return pandoc.RawBlock("typst", s) end
@@ -48,10 +50,6 @@ local function ingredient_list(list)
   return out
 end
 
-local function is_sidebar(header)
-  return header.identifier == "ingredients" or header.classes:includes("sidebar")
-end
-
 function Div(div)
   if div.classes:includes("write-in") then
     local lines = math.tointeger(tonumber(div.attributes.lines or 6))
@@ -62,22 +60,50 @@ function Div(div)
   end
 end
 
-function Pandoc(doc)
-  local side, main = pandoc.Blocks{}, pandoc.Blocks{}
-  local in_side = false
-  for _, block in ipairs(doc.blocks) do
-    if block.t == "Header" and block.level == 1 then in_side = is_sidebar(block) end
-    if in_side and block.t == "BulletList" then
-      side:extend(ingredient_list(block))
+-- Index of the last block belonging on the left: the last bullet list that comes
+-- before any numbered list. 0 when the part has no ingredients.
+local function ingredients_end(part)
+  if part.header.classes:includes("plain") then return 0 end
+  local last = 0
+  for i, block in ipairs(part.blocks) do
+    if block.t == "OrderedList" then break end
+    if block.t == "BulletList" then last = i end
+  end
+  return last
+end
+
+local function render_part(part)
+  local last = ingredients_end(part)
+  local left, right = pandoc.Blocks{part.header}, pandoc.Blocks{}
+  for i, block in ipairs(part.blocks) do
+    if i > last then
+      right:insert(block)
+    elseif block.t == "BulletList" then
+      left:extend(ingredient_list(block))
     else
-      (in_side and side or main):insert(block)
+      left:insert(block)
     end
   end
-  if #side > 0 then
-    local out = wrapped("#recipe-columns([", side, "], [")
-    out:extend(main)
-    out:insert(typst("])"))
-    doc.blocks = out
+  local open = last > 0 and "#recipe-part([" or "#recipe-part(ingredients: false, ["
+  local out = wrapped(open, left, "], [")
+  out:extend(right)
+  out:insert(typst("])"))
+  return out
+end
+
+function Pandoc(doc)
+  local out, part = pandoc.Blocks{}, nil
+  for _, block in ipairs(doc.blocks) do
+    if block.t == "Header" and block.level == 1 then
+      if part then out:extend(render_part(part)) end
+      part = { header = block, blocks = pandoc.Blocks{} }
+    elseif part then
+      part.blocks:insert(block)
+    else
+      out:insert(block)
+    end
   end
+  if part then out:extend(render_part(part)) end
+  doc.blocks = out
   return doc
 end

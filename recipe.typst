@@ -3,8 +3,9 @@
 // Pandoc template for: -t typst --template=recipe.typst
 //
 //   • Same Pansy palette, fonts and snowflake as report.typst (theme.typst)
-//   • Title, a strip of quick facts, ingredients left, method right
-//   • Ingredient columns come from filters/recipe.lua
+//   • Title, a strip of quick facts, then one row per part of the recipe:
+//     its ingredients on the left, its steps beside them
+//   • The rows are built by filters/recipe.lua
 // ============================================================
 
 #set smartquote(enabled: $if(smart)$true$else$false$endif$)
@@ -22,8 +23,8 @@ $endif$
 
 // Quick facts under the title: small label over a large value.
 #let fact-strip(facts) = block(
-  width: 100%, above: 0pt, below: 0.32in, inset: (y: 11pt),
-  stroke: (y: 0.75pt + report-border),
+  width: 100%, above: 0pt, below: 0.2in, inset: (top: 11pt),
+  stroke: (top: 0.75pt + report-border),
   grid(
     columns: facts.len() * (auto,), column-gutter: 0.42in, row-gutter: 6pt,
     ..facts.map(f => text(size: 7.5pt, weight: "bold", tracking: 0.08em, fill: report-muted, upper(f.label))),
@@ -31,14 +32,14 @@ $endif$
   ),
 )
 
-// The two below are called by the Typst that filters/recipe.lua emits.
+// The next three are called by the Typst that filters/recipe.lua emits.
 #let ingredient(quantity, item) = (quantity: quantity, item: item)
 #let ingredients(items) = {
   set par(leading: 0.5em, spacing: 0.5em)
   let rule = 0.5pt + report-border
   grid(
-    columns: (0.78in, 1fr), column-gutter: 0pt,
-    inset: (x: 0pt, y: 6.5pt),
+    columns: (0.75in, 1fr), column-gutter: 0pt,
+    inset: (x: 0pt, y: 3.8pt),
     stroke: (_, y) => if y > 0 { (top: rule) },
     // an item with no quantity (salt, a list of fillings) takes the whole row
     ..items.map(i => if i.quantity == [] {
@@ -52,10 +53,18 @@ $endif$
   )
 }
 
-#let recipe-columns(side, main) = grid(
-  columns: (2.45in, 1fr), column-gutter: 0.35in,
-  side, main,
-)
+// One part of the recipe. A part with no ingredients (cooking, notes) is green.
+// Parts stay whole across a page break unless one is taller than a page.
+#let recipe-part(ingredients: true, left, right) = layout(size => {
+  let color = if ingredients { report-primary } else { report-green }
+  let row = {
+    show heading.where(level: 1): set text(fill: if ingredients { report-nav } else { report-green })
+    grid(columns: (2.35in, 1fr), column-gutter: 0.35in, left, { v(0.04in); right })
+  }
+  let part = block.with(width: 100%, above: 0pt, below: 0.15in, inset: (top: 0.13in), stroke: (top: 1.5pt + color))
+  let fits = measure(part(row), width: size.width).height <= size.height
+  part(breakable: not fits, row)
+})
 
 // Blank ruled lines to fill in by hand.
 #let write-in(lines) = block(above: 0.4em, below: 1.6em, {
@@ -79,7 +88,7 @@ $endif$
   set document(title: if title != none { title } else { "" })
   set page(
     paper: paper,
-    margin: (x: 0.75in, top: 0.7in, bottom: 0.8in),
+    margin: (x: 0.75in, top: 0.65in, bottom: 0.7in),
     footer: context {
       set text(size: 8.5pt, fill: report-muted)
       grid(
@@ -98,34 +107,31 @@ $endif$
 
   set list(indent: 0pt, body-indent: 0.6em, marker: text(fill: report-primary)[•])
   set enum(
-    indent: 0pt, body-indent: 0.7em, spacing: 1.15em, number-align: start + top,
+    indent: 0pt, body-indent: 0.7em, spacing: 0.9em, number-align: start + top,
     numbering: n => text(weight: "bold", fill: report-primary, [#n]),
   )
 
   show heading: set block(sticky: true)
   show heading.where(level: 1): it => block(
-    above: 1.9em, below: 0.85em,
-    text(size: 15pt, weight: "bold", fill: report-nav, it.body),
+    above: 0pt, below: 0.7em,
+    text(size: 14pt, weight: "bold", it.body),
   )
   show heading.where(level: 2): it => block(
     above: 1.5em, below: 0.75em,
     text(size: 10.5pt, weight: "bold", fill: report-green, it.body),
   )
 
-  // title block
+  // title line
   grid(
-    columns: (1fr, auto), align: (left + top, right + top),
+    columns: (1fr, auto), align: horizon, column-gutter: 0.3in,
     {
-      set par(leading: 0.45em, spacing: 0pt)
-      line(length: 0.9in, stroke: 3pt + report-green)
-      v(0.22in)
-      if title != none { text(size: 34pt, weight: "bold", fill: report-nav, hyphenate: false, title) }
-      if subtitle != none { v(0.2in); text(size: 14pt, fill: report-text-light, subtitle) }
+      if title != none { text(size: 32pt, weight: "bold", fill: report-nav, hyphenate: false, title) }
+      if subtitle != none { h(0.7em); text(size: 13pt, fill: report-text-light, subtitle) }
     },
-    snowflake(0.62in, report-primary-light, thickness: 1.6pt),
+    snowflake(0.45in, report-primary-light, thickness: 1.3pt),
   )
-  v(0.3in, weak: true)
-  if facts.len() > 0 { fact-strip(facts) } else { line(length: 100%, stroke: 0.75pt + report-border); v(0.32in, weak: true) }
+  v(0.2in, weak: true)
+  if facts.len() > 0 { fact-strip(facts) }
 
   doc
 }
