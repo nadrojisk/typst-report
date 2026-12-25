@@ -1,12 +1,12 @@
 ---
 title: "Pierogi"
 subtitle: "Sour cream dough, three fillings"
-source: "Dough ingredients from the original sheet. Method, yield and filling amounts are suggestions."
+source: "Dough ingredients from the original sheet. Yield from a real batch. Method and filling amounts are suggestions."
 ---
 
 # Dough
 
-Make one full batch per filling. Each makes about 4 dozen.
+Makes about 40, enough for all three fillings.
 
 - **4 cups** flour
 - **4** egg yolks
@@ -19,10 +19,10 @@ Make one full batch per filling. Each makes about 4 dozen.
 
 # Potato and cheese
 
-- **1½ lb** russet potatoes
-- **1½ cups** shredded sharp cheddar or farmer's cheese
-- **½ cup** chives, thinly sliced
-- **3 tbsp** butter
+- **½ lb** russet potatoes
+- **½ cup** shredded sharp cheddar or farmer's cheese
+- **2–3 tbsp** chives, thinly sliced
+- **1 tbsp** butter
 - Salt and pepper
 
 1. Peel and cube the potatoes. Boil in salted water until tender, about 15 minutes.
@@ -32,29 +32,30 @@ Make one full batch per filling. Each makes about 4 dozen.
 
 # Mushroom
 
-- **1½ lb** mushrooms
-- **¼** small onion
-- **3 tbsp** butter
+- **8 oz** mushrooms
+- **2 tsp** finely minced onion
+- **1 tbsp** butter
 - Salt and pepper
 
-1. Finely chop the mushrooms. Mince the onion just as fine, about 2 tbsp. If one pan would be crowded, split everything between two so it browns, not steams.
-2. Cook the onion in the butter until soft, about 5 minutes.
-3. Add the mushrooms to the onion. Cook until the liquid is gone and they brown, 15 to 20 minutes. Season.
+1. Chop the mushrooms as finely as the onion.
+2. Cook the onion in the butter until soft, about 2 minutes.
+3. Add the mushrooms to the onion. Cook until the liquid is gone and they brown, about 10 minutes. Season.
 
 # Sauerkraut
 
-- **4½ cups** sauerkraut
-- **½** small onion
-- **3 tbsp** butter
+- **1½ cups** sauerkraut
+- **2 tbsp** finely minced onion
+- **1 tbsp** butter
 - Pepper
 
 1. Rinse the sauerkraut, squeeze it very dry and chop it.
-2. Finely mince the onion. Cook it in the butter until golden, about 8 minutes.
-3. Add sauerkraut and pepper to the onion. Cook until dry, about 15 minutes.
+2. Cook the onion in the butter until golden, about 5 minutes.
+3. Add sauerkraut and pepper to the onion. Cook until dry, about 10 minutes.
 
 # Assemble and cook
 
-1. Roll half the dough at a time to ⅛ inch. Cut 3-inch rounds.
-2. Put about 1 tablespoon of filling on each round, fold it over and pinch the edge tightly shut.
-3. Boil gently in salted water in batches. Once they float, cook 2 more minutes, then lift out and drain well.
-4. Fry in butter on medium heat until both sides are golden.
+1. Divide the dough into 4 balls: one per filling, plus one for any filling left over. Each makes about 10.
+2. Roll each ball ⅛ inch thick and cut 3-inch rounds.
+3. Put about 1 tablespoon of filling on each round, fold it over and pinch the edge tightly shut.
+4. Boil gently in salted water in batches. Once they float, cook 2 more minutes, then lift out and drain well.
+5. Fry in butter on medium heat until both sides are golden.
