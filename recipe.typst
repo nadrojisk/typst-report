@@ -1,0 +1,170 @@
+// ============================================================
+// recipe.typst — Recipe card Typst template
+// Pandoc template for: -t typst --template=recipe.typst
+//
+//   • Same Pansy palette, fonts and snowflake as report.typst (theme.typst)
+//   • Title, a strip of quick facts, ingredients left, method right
+//   • Ingredient columns come from filters/recipe.lua
+// ============================================================
+
+#set smartquote(enabled: $if(smart)$true$else$false$endif$)
+
+$theme()$
+
+$if(highlighting-definitions)$
+$highlighting-definitions$
+
+$endif$
+// Thematic break (markdown `---`); pandoc emits exactly this name.
+#let horizontalrule = line(length: 100%, stroke: 0.75pt + report-border)
+
+// ---- pieces -----------------------------------------------------------------
+
+// Quick facts under the title: small label over a large value.
+#let fact-strip(facts) = block(
+  width: 100%, above: 0pt, below: 0.32in, inset: (y: 11pt),
+  stroke: (y: 0.75pt + report-border),
+  grid(
+    columns: facts.len() * (auto,), column-gutter: 0.42in, row-gutter: 6pt,
+    ..facts.map(f => text(size: 7.5pt, weight: "bold", tracking: 0.08em, fill: report-muted, upper(f.label))),
+    ..facts.map(f => text(size: 13pt, weight: "bold", fill: report-nav, f.value)),
+  ),
+)
+
+// The two below are called by the Typst that filters/recipe.lua emits.
+#let ingredient(quantity, item) = (quantity: quantity, item: item)
+#let ingredients(items) = {
+  set par(leading: 0.5em, spacing: 0.5em)
+  let rule = 0.5pt + report-border
+  grid(
+    columns: (0.78in, 1fr), column-gutter: 0pt,
+    inset: (x: 0pt, y: 6.5pt),
+    stroke: (_, y) => if y > 0 { (top: rule) },
+    // an item with no quantity (salt, a list of fillings) takes the whole row
+    ..items.map(i => if i.quantity == [] {
+      (grid.cell(colspan: 2, breakable: false, i.item),)
+    } else {
+      (
+        grid.cell(breakable: false, text(weight: "bold", fill: report-primary-dark, i.quantity)),
+        grid.cell(breakable: false, i.item),
+      )
+    }).flatten(),
+  )
+}
+
+#let recipe-columns(side, main) = grid(
+  columns: (2.45in, 1fr), column-gutter: 0.4in,
+  side, main,
+)
+
+// Blank ruled lines to fill in by hand.
+#let write-in(lines) = block(above: 0.4em, below: 1.6em, {
+  for _ in range(lines) {
+    block(above: 0pt, below: 0pt, height: 0.34in, width: 100%, stroke: (bottom: 0.6pt + neutral.at("300")))
+  }
+})
+
+// ---- conf() -----------------------------------------------------------------
+#let conf(
+  title: none,
+  subtitle: none,
+  source: none,
+  facts: (),
+  font: ("Inter", "DejaVu Sans"),
+  monofont: ("JetBrains Mono", "DejaVu Sans Mono"),
+  fontsize: 11pt,
+  paper: "us-letter",
+  doc,
+) = {
+  set document(title: if title != none { title } else { "" })
+  set page(
+    paper: paper,
+    margin: (x: 0.9in, top: 0.85in, bottom: 0.9in),
+    footer: context {
+      set text(size: 8.5pt, fill: report-muted)
+      grid(
+        columns: (1fr, auto), align: (left + horizon, right + horizon),
+        source,
+        if counter(page).final().first() > 1 {
+          text(weight: "bold", fill: report-primary, counter(page).display())
+        },
+      )
+    },
+  )
+  set text(font: font, size: fontsize, lang: "en", fill: report-text)
+  set par(justify: false, leading: 0.65em, spacing: 1em)
+  show raw: set text(font: monofont)
+  show link: set text(fill: report-primary)
+
+  set list(indent: 0pt, body-indent: 0.6em, marker: text(fill: report-primary)[•])
+  set enum(
+    indent: 0pt, body-indent: 0.7em, spacing: 1.15em, number-align: start + top,
+    numbering: n => text(weight: "bold", fill: report-primary, [#n]),
+  )
+
+  show heading: set block(sticky: true)
+  show heading.where(level: 1): it => block(
+    above: 1.9em, below: 0.85em,
+    text(size: 15pt, weight: "bold", fill: report-nav, it.body),
+  )
+  show heading.where(level: 2): it => block(
+    above: 1.5em, below: 0.5em,
+    text(size: 10.5pt, weight: "bold", fill: report-green, it.body),
+  )
+
+  // title block
+  grid(
+    columns: (1fr, auto), align: (left + top, right + top),
+    {
+      set par(leading: 0.45em, spacing: 0pt)
+      line(length: 0.9in, stroke: 3pt + report-green)
+      v(0.22in)
+      if title != none { text(size: 34pt, weight: "bold", fill: report-nav, hyphenate: false, title) }
+      if subtitle != none { v(0.2in); text(size: 14pt, fill: report-text-light, subtitle) }
+    },
+    snowflake(0.62in, report-primary-light, thickness: 1.6pt),
+  )
+  v(0.3in, weak: true)
+  if facts.len() > 0 { fact-strip(facts) } else { line(length: 100%, stroke: 0.75pt + report-border); v(0.32in, weak: true) }
+
+  doc
+}
+
+// ---- Pandoc template wiring ---------------------------------------------------
+$for(header-includes)$
+$header-includes$
+
+$endfor$
+#show: doc => conf(
+$if(title)$
+  title: [$title$],
+$endif$
+$if(subtitle)$
+  subtitle: [$subtitle$],
+$endif$
+$if(source)$
+  source: [$source$],
+$endif$
+$if(facts)$
+  facts: (
+$for(facts)$
+    (label: [$it.label$], value: [$it.value$]),
+$endfor$
+  ),
+$endif$
+$if(mainfont)$
+  font: ("$mainfont$",),
+$endif$
+$if(codefont)$
+  monofont: ("$codefont$",),
+$endif$
+$if(fontsize)$
+  fontsize: $fontsize$,
+$endif$
+$if(papersize)$
+  paper: "$papersize$",
+$endif$
+  doc,
+)
+
+$body$

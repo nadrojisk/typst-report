@@ -55,6 +55,12 @@ jobs:
             --resource-path=examples examples/example.md -o /data/smoke.pdf
           test -s smoke.pdf
           head -c 5 smoke.pdf | grep -q '%PDF-'
+          docker run --rm -v "$PWD:/data" -w /data --entrypoint pandoc typst-report:ci \
+            recipes/kolachi.md -o /data/smoke-recipe.pdf \
+            --lua-filter=/usr/local/share/report/filters/recipe.lua \
+            --template=/usr/local/share/report/recipe.typst \
+            --pdf-engine=typst --pdf-engine-opt=--font-path=/usr/share/fonts
+          head -c 5 smoke-recipe.pdf | grep -q '%PDF-'
 
       - name: Upload the rendered example
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
