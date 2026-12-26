@@ -186,7 +186,7 @@ theme.typst               Palette and snowflake, included by both templates
 report-defaults.yaml      Pandoc defaults (template, filter, cross-ref prefixes)
 filters/                  Lua filters; report.lua runs the report's in order, recipe.lua is separate
 examples/                 example.md (everything), nocover.md
-recipes/                  pierogi.md, kolachi.md
+recipes/                  pierogi.md, kolachi.md, corn-casserole.md
 previews/                 rendered covers and a recipe card
 Dockerfile, Makefile
 ```
