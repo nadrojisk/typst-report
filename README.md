@@ -20,7 +20,7 @@ The Docker image bundles all of it.
 ## Build
 
 ```bash
-make                       # builds examples/*.pdf from this checkout
+make                       # builds examples/*.pdf and recipes/*.pdf from this checkout
 make install               # symlink the template + filters into ~/.local/share/pandoc
 pandoc report.md -d report -o report.pdf
 ```
@@ -80,7 +80,7 @@ Named colors: `primary`, `primary-dark`, `primary-light`, `primary-mist`, `nav`,
 (`purple-50` ... `purple-950`, `green-*`, `neutral-*`, `red-500`, `orange-500`).
 
 The palette is the OKLCH token set (purple 285 / green 145 / neutral / error 25, all at matched
-relative chroma) defined at the top of `report.typst`; edit the ramps there and everything follows.
+relative chroma) defined in `theme.typst`, shared with the recipe template; edit the ramps there and everything follows.
 
 ## Covers
 
@@ -124,15 +124,70 @@ All implemented by the Lua filters in `filters/` (loaded together through `filte
 - **Raw Typst**: ` ```{=typst} ` blocks can call the template's `snowflake(size, paint, thickness: ..)`
   and use the `report-*` colors.
 
+## Recipes
+
+`recipe.typst` is a second template for recipe cards: a title, a strip of quick facts, then one row
+per part of the recipe, with its ingredients on the left and its steps beside them. It shares the palette, fonts and snowflake with the report.
+
+![Pierogi recipe card](previews/recipe.png)
+
+```bash
+make recipes                                  # builds recipes/*.pdf
+pandoc kolachi.md -d recipe -o kolachi.pdf    # anywhere, after `make install`
+```
+
+```markdown
+---
+title: "Kolachi"
+subtitle: "Cream cheese dough and filling"
+source: "Where it came from"          # optional, printed in the footer
+facts:                                # optional, any labels you like
+  - {label: "Oven", value: "350°F"}
+---
+
+# Dough
+
+- **1 cup** flour
+- Salt
+
+1. Mix the dough.
+
+# Bake
+
+1. Bake until golden.
+```
+
+- Each `#` heading starts a row. Bullet lists before the first numbered list are its ingredients, and
+  any text above them stays with them. Everything after goes on the right.
+- Leading bold text in an ingredient is the quantity and lines up in its own column.
+- A row with no ingredients gets a green heading. Mark a heading `{.plain}` if its bullets are ordinary
+  bullets, not ingredients.
+- `::: {.write-in lines=6}` ... `:::` prints blank ruled lines to fill in by hand.
+- `mainfont`, `codefont`, `fontsize` and `papersize` work as in the report. The report's Markdown
+  extras (callouts, cross-references, captioned listings) are not loaded.
+
+With Docker, override the entrypoint, which is set up for reports:
+
+```bash
+docker run --rm -v "$PWD":/data -w /data --entrypoint pandoc typst-report kolachi.md -o kolachi.pdf \
+  --lua-filter=/usr/local/share/report/filters/recipe.lua \
+  --template=/usr/local/share/report/recipe.typst \
+  --pdf-engine=typst --pdf-engine-opt=--font-path=/usr/share/fonts
+```
+
 ## Layout
 
 ```
 fonts/                    Bundled Inter and JetBrains Mono, with licenses
 report.typst              Pandoc template (front matter -> Typst; covers, page style)
+recipe.typst              Pandoc template for recipe cards
+recipe-defaults.yaml      Pandoc defaults for recipes (template, filter)
+theme.typst               Palette and snowflake, included by both templates
 report-defaults.yaml      Pandoc defaults (template, filter, cross-ref prefixes)
-filters/                  Lua filters; report.lua runs them all in order
+filters/                  Lua filters; report.lua runs the report's in order, recipe.lua is separate
 examples/                 example.md (everything), nocover.md
-previews/                 rendered covers
+recipes/                  pierogi.md, kolachi.md, corn-casserole.md
+previews/                 rendered covers and a recipe card
 Dockerfile, Makefile
 ```
 

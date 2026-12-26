@@ -1,0 +1,11 @@
+## Pandoc defaults for the recipe Typst template.
+## Use with: pandoc pierogi.md --defaults=recipe-defaults.yaml -o pierogi.pdf
+## (after `make install`, simply: pandoc pierogi.md -d recipe -o pierogi.pdf)
+from: markdown
+pdf-engine: typst
+pdf-engine-opt:
+  # relative to where you run pandoc; `make install` writes a copy with this made absolute
+  - --font-path=fonts
+template: recipe.typst
+filters:
+  - recipe.lua

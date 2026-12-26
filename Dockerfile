@@ -36,6 +36,8 @@ COPY fonts/*.ttf /usr/share/fonts/report/
 RUN fc-cache -f
 
 COPY report.typst           /usr/local/share/report/report.typst
+COPY recipe.typst           /usr/local/share/report/recipe.typst
+COPY theme.typst            /usr/local/share/report/theme.typst
 COPY report-defaults.yaml   /usr/local/share/report/report-defaults.yaml
 COPY filters/               /usr/local/share/report/filters/
 
